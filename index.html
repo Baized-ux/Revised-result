@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Revised Result of SSC 2025</title>
+  <style>
+    body{font-family:'Noto Sans Bengali',sans-serif;background:#f2f6ff;margin:0;color:#0b1220}
+    .container{max-width:900px;margin:28px auto;padding:20px}
+    .header{display:flex;align-items:center;gap:16px;background:#fff;padding:18px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .title{font-size:22px;font-weight:700}
+    .subtitle{color:#6b7280;font-size:13px}
+    .card{background:#fff;padding:18px;margin-top:16px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .col{flex:1;min-width:140px}
+    label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+    select,input{width:100%;padding:10px;border-radius:6px;border:1px solid #e6eef6;background:#fbfdff}
+    .submit-row{display:flex;gap:12px;align-items:center;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:6px;border:none;cursor:pointer}
+    .btn-primary{background:#0b5ef5;color:white}
+    .btn-ghost{background:transparent;border:1px solid #e6eef6}
+    .result-area{margin-top:18px}
+    .result-card{border:1px solid #e6eef6;padding:16px;border-radius:6px;background:linear-gradient(180deg,#fff,#fbfdff)}
+    .student-info{display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .student-info .left{font-weight:700}
+    .gpa{font-size:20px;font-weight:800;margin-top:16px;color:#059669}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid #e6eef6;padding:8px;text-align:center}
+    th{background:#f0f5ff}
+    .small{font-size:13px;color:#6b7280}
+    footer{margin-top:18px;text-align:center;color:#6b7280;font-size:13px}
+    @media (max-width:640px){.student-info{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="title">Revised Result of SSC 2025</div>
+    <div class="subtitle"></div>
+  </header>
+
+  <section class="card">
+    <h3>রেজাল্ট চেক করুন</h3>
+    <form id="resultForm" onsubmit="return false">
+      <div class="row">
+        <div class="col">
+          <label>Exam</label>
+          <select id="exam" required>
+            <option value="ssc" selected>SSC</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Year</label>
+          <select id="year" required>
+            <option>2025</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Board</label>
+          <select id="board" required>
+            <option>Dhaka</option>
+            <option>Chittagong</option>
+            <option>Rajshahi</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Roll</label>
+          <input id="roll" required placeholder="উদাহরণ: 123456">
+        </div>
+        <div class="col">
+          <label>Reg. No</label>
+          <input id="reg" placeholder="ঐচ্ছিক">
+        </div>
+      </div>
+      <div class="submit-row">
+        <button class="btn btn-primary" id="checkBtn">Submit</button>
+        <button class="btn btn-ghost" type="button" id="clearBtn">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="result-area" id="resultArea" style="display:none">
+    <div class="result-card">
+      <div class="student-info">
+        <div class="left">
+          <div id="studentName">Student Name</div>
+          <div class="small" id="studentDetails">Exam: — | Year: — | Board: — | Roll: —</div>
+        </div>
+        <div class="right small" id="resultStatus">Status: Passed</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Subject</th><th>Grade</th><th>GPA</th></tr>
+        </thead>
+        <tbody id="subjectsTable"></tbody>
+      </table>
+      <div class="gpa" id="gpaArea">GPA: 5.00</div>
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+        <button class="btn btn-ghost" onclick="window.print()">Print</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Revised Result of SSC • Demo Educational Page</footer>
+</div>
+
+<script>
+const checkBtn = document.getElementById('checkBtn');
+const clearBtn = document.getElementById('clearBtn');
+const resultArea = document.getElementById('resultArea');
+const studentName = document.getElementById('studentName');
+const studentDetails = document.getElementById('studentDetails');
+const subjectsTable = document.getElementById('subjectsTable');
+const gpaArea = document.getElementById('gpaArea');
+
+const subjects = [
+  "BANGLA",
+  "ENGLISH",
+  "MATHEMATICS",
+  "ISLAM AND MORAL EDUCATION",
+  "INFORMATION AND COMMUNICATION TECHNOLOGY",
+  "BANGLADESH AND GLOBAL STUDIES",
+  "CAREER EDUCATION",
+  "PHYSICAL EDUCATION, HEALTH & SPORTS",
+  "PHYSICS",
+  "CHEMISTRY",
+  "BIOLOGY",
+  "HIGHER MATHEMATICS"
+];
+
+checkBtn.addEventListener('click', () => {
+  const exam = document.getElementById('exam').value;
+  const year = document.getElementById('year').value;
+  const board = document.getElementById('board').value;
+  const roll = document.getElementById('roll').value.trim();
+  const reg = document.getElementById('reg').value.trim();
+
+  if(!roll){alert('দয়া করে Roll নম্বর লিখুন');return}
+
+  studentName.textContent = 'রোল: ' + roll;
+  studentDetails.textContent = `Exam: ${exam.toUpperCase()} | Year: ${year} | Board: ${board} | Roll: ${roll}`;
+
+  subjectsTable.innerHTML = '';
+  subjects.forEach(sub => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${sub}</td><td>A+</td><td>5.00</td>`;
+    subjectsTable.appendChild(tr);
+  });
+
+  gpaArea.textContent = 'GPA: 5.00';
+  resultArea.style.display = 'block';
+});
+
+clearBtn.addEventListener('click', () => {
+  document.getElementById('resultForm').reset();
+  resultArea.style.display = 'none';
+});
+</script>
+</body>
+</html>
